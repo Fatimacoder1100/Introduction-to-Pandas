@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Radio Button</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #6B4423 0%, #3E2723 100%);
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .radio-wrapper {
+            position: relative;
+        }
+
+        input[type="radio"] {
+            display: none;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            cursor: pointer;
+            padding: 20px 30px;
+            background: white;
+            border-radius: 50px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .radio-label:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        /* Custom Radio Button Circle */
+        .custom-radio {
+            position: relative;
+            width: 50px;
+            height: 50px;
+            border: 3px solid #6B4423;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        /* Coffee Cup Icon (unchecked state) */
+        .coffee-icon {
+            position: absolute;
+            font-size: 28px;
+            transition: all 0.5s ease;
+            opacity: 1;
+            transform: scale(1) rotate(0deg);
+        }
+
+        /* Coffee Bean Icon (checked state) */
+        .bean-icon {
+            position: absolute;
+            font-size: 24px;
+            transition: all 0.5s ease;
+            opacity: 0;
+            transform: scale(0) rotate(-180deg);
+        }
+
+        /* When checked */
+        input[type="radio"]:checked + .radio-label .custom-radio {
+            border-color: #8B4513;
+            background: #FFE4C4;
+        }
+
+        input[type="radio"]:checked + .radio-label .coffee-icon {
+            opacity: 0;
+            transform: scale(0) rotate(180deg);
+        }
+
+        input[type="radio"]:checked + .radio-label .bean-icon {
+            opacity: 1;
+            transform: scale(1) rotate(0deg);
+        }
+
+        input[type="radio"]:checked + .radio-label {
+            background: linear-gradient(135deg, #FFF9E6 0%, #FFE4C4 100%);
+        }
+
+        .label-text {
+            font-size: 20px;
+            font-weight: 600;
+            color: #3E2723;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="radio-wrapper">
+            <input type="radio" id="coffee1" name="coffee" checked>
+            <label for="coffee1" class="radio-label">
+                <div class="custom-radio">
+                    <span class="coffee-icon">☕</span>
+                    <span class="bean-icon">🫘</span>
+                </div>
+                <span class="label-text">Espresso</span>
+            </label>
+        </div>
+
+        <div class="radio-wrapper">
+            <input type="radio" id="coffee2" name="coffee">
+            <label for="coffee2" class="radio-label">
+                <div class="custom-radio">
+                    <span class="coffee-icon">☕</span>
+                    <span class="bean-icon">🫘</span>
+                </div>
+                <span class="label-text">Cappuccino</span>
+            </label>
+        </div>
+
+        <div class="radio-wrapper">
+            <input type="radio" id="coffee3" name="coffee">
+            <label for="coffee3" class="radio-label">
+                <div class="custom-radio">
+                    <span class="coffee-icon">☕</span>
+                    <span class="bean-icon">🫘</span>
+                </div>
+                <span class="label-text">Latte</span>
+            </label>
+        </div>
+
+        <div class="radio-wrapper">
+            <input type="radio" id="coffee4" name="coffee">
+            <label for="coffee4" class="radio-label">
+                <div class="custom-radio">
+                    <span class="coffee-icon">☕</span>
+                    <span class="bean-icon">🫘</span>
+                </div>
+                <span class="label-text">Americano</span>
+            </label>
+        </div>
+    </div>
+</body>
+</html>
